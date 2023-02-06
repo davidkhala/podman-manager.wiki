@@ -1,7 +1,8 @@
 - `podman unshare`: can jumping you out of your normal namespace, into the Podman user namespace.
 ### Rootless volume
-- https://www.tutorialworks.com/podman-rootless-volumes/
-- anonymous volume with runtime is good to share with `:z` flag.
+- [anonymous volume](https://www.tutorialworks.com/podman-rootless-volumes/) with runtime is good to share with `:z` flag.
+- [named volume](https://www.techrepublic.com/article/create-manage-container-volumes-podman/) cannot point to an defined path. 
+
 
 ### Rootless network
 
