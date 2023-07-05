@@ -5,7 +5,7 @@ podman直接调用OCI runtime（runC），通过common作为容器进程的管�
 - 或者可以使用非系统层级，而是用户层级的systemctl服务：`systemctl --user enable --now podman.socket`
 - 或者使用podman machine来转发API
   - 运行[init](https://github.com/davidkhala/podman-manager/blob/main/init)
-  - API forwarding listening on: npipe:////./pipe/docker_engine
+  - API forwarding listening on: `npipe:////./pipe/docker_engine`
   - Docker API clients default to this address. You do not need to set DOCKER_HOST.
   
 ### No default permission for port # <1024
