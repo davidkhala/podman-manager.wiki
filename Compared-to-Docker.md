@@ -3,9 +3,10 @@ Podman doesn't run a daemon like Docker does, so [there's no docker.sock to moun
 podman直接调用OCI runtime（runC），通过common作为容器进程的管理工具，但不需要dockerd这种以root身份运行的守护进程。
 - 对应的，podman使用 [`podman system service --time 0`](https://docs.podman.io/en/latest/markdown/podman-system-service.1.html)，并独立使用socket `unix://$XDG_RUNTIME_DIR/podman/podman.sock`
 - 或者可以使用非系统层级，而是用户层级的systemctl服务：`systemctl --user enable --now podman.socket`
-- To test
-  - `podman system service --time 0 tcp:0.0.0.0:2375`
-  - `sudo curl -H "Content-Type: application/json" http://localhost:2375/_ping`
+- 或者使用podman machine来转发API
+  - 运行[init](https://github.com/davidkhala/podman-manager/blob/main/init)
+  - API forwarding listening on: npipe:////./pipe/docker_engine
+  - Docker API clients default to this address. You do not need to set DOCKER_HOST.
   
 ### No default permission for port # <1024
 ```podman run  -d -p 80:80 httpd``` 
