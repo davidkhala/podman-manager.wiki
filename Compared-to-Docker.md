@@ -18,3 +18,6 @@ will see `listen tcp 0.0.0.0:80: bind: permission denied`. consider solutions
 Before running exec, you need a manual step, make sure you do have a running container. 
 - Do like `podman run --rm --detach --name busybox busybox sleep infinity`
 
+Host access
+- Unlike Docker, Podman does not support the `podman run --add-host=host.docker.internal:host-gateway...` syntax.
+- Instead, `host.containers.internal` is predefined and cannot be customized.
